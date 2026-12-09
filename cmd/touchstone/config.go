@@ -27,6 +27,9 @@ type Config struct {
 		Seed        int64             `json:"seed"`
 		Concurrency int               `json:"concurrency"`
 	} `json:"generation"`
+	Publish struct {
+		MediaBase string `json:"media_base"`
+	} `json:"publish"`
 	Price struct {
 		GridUSDPerImage map[string]float64 `json:"grid_usd_per_image"`
 		CreditUSD       float64            `json:"credit_usd"`

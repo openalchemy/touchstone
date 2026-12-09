@@ -1,7 +1,8 @@
 # Touchstone
 
 [![CI](https://github.com/openalchemy/touchstone/actions/workflows/ci.yml/badge.svg)](https://github.com/openalchemy/touchstone/actions/workflows/ci.yml)
-[![Release](https://github.com/openalchemy/touchstone/actions/workflows/release.yml/badge.svg)](https://github.com/openalchemy/touchstone/releases)
+[![Release](https://img.shields.io/github/v/release/openalchemy/touchstone)](https://github.com/openalchemy/touchstone/releases/latest)
+[![Build](https://github.com/openalchemy/touchstone/actions/workflows/release.yml/badge.svg)](https://github.com/openalchemy/touchstone/actions/workflows/release.yml)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)](go.mod)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-555)](https://github.com/openalchemy/touchstone/releases)
 [![Code license](https://img.shields.io/badge/code-FSL--1.1--ALv2-blue)](LICENSE)
@@ -102,6 +103,10 @@ Each step skips what is already done; run it again until all 192 are covered.
 Outputs go to `runs/<run>/` (`-runs` to change). The judge is `-judge`, else
 `$JUDGE`, else `judge.default` in the config. A judge's API key is read from
 the environment variable its config names (`key_env`).
+
+Sample pictures are not bundled with a website: upload `runs/<run>/web/*.webp`
+to `<publish.media_base>/image/<catalog_slug>/` (any object storage with a
+public URL); `samples.json` already points there.
 
 ## What is in this repository
 

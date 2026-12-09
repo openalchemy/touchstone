@@ -109,5 +109,9 @@
       }
     }
   },
+  "publish": {
+    "media_base": "https://lab-media.example.com",
+    "_note": "Sample pictures are served from here, not bundled with the website: upload runs/<run>/web/*.webp to <media_base>/image/<catalog_slug>/. samples.json points there."
+  },
   "report_rules": "Write every setting out (steps, sampler, CFG, exact weights file), never 'default'. One tab per environment (GPU · runtime). Human ratings cover visual quality only. Outside sources (e.g. imagebench.ai) are shown as reference layers with their own settings named."
 }
