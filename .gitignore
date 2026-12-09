@@ -1,0 +1,5 @@
+runs/
+config.json
+*.log
+__pycache__/
+.env

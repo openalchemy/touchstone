@@ -1,0 +1,112 @@
+{
+  "_doc": "Touchstone image standard v1 (STANDARD.md). Every image model is measured with exactly these settings; to test a model, add a run under runs[] and change nothing else. Changing a setting starts a new standard version: re-run every model, never mix versions. Copy this file to config.json and fill in your endpoints.",
+  "suite": {
+    "name": "ImageBench V1.1",
+    "display": "ImageBench V1.1 (192 prompts)",
+    "prompts_file": "suites/imagebench-v1.1/prompts.csv",
+    "source": "https://huggingface.co/datasets/dh7/imagebench (CC BY 4.0), by imagebench.ai",
+    "images": 192
+  },
+  "generation": {
+    "base_url": "http://127.0.0.1:8080",
+    "path": "/v1/images/local/jobs/generations",
+    "path_job": "/v1/images/local/jobs",
+    "headers": {
+      "X-Project-Id": "touchstone"
+    },
+    "size": "1024x1024",
+    "seed": 42,
+    "steps": "never 'default': the run's settings_display writes out steps, sampler and CFG as the runtime actually uses them",
+    "concurrency": 2,
+    "_api": "OpenAlchemy local image job API: POST path {prompt,size,seed,...} -> job id; GET path_job/<id> until data[0].b64_json; usage.compute_ms is the GPU time"
+  },
+  "price": {
+    "grid_usd_per_image": {
+      "standard": 0.015,
+      "hq": 0.021
+    },
+    "_note": "Grid price per image (USD). Local runs cost $0; the radar uses the Grid price."
+  },
+  "runs": [
+    {
+      "name": "qwen21",
+      "catalog_slug": "qwen-image-2-1",
+      "model": "qwen-image-21-local",
+      "worker": "<worker id that serves the model>",
+      "gpu": "RTX 5090",
+      "runtime": "ComfyUI",
+      "weights": "Qwen-Image 2.1 Turbo, int8 (qwen_image_2.1_turbo_int8_convrot)",
+      "settings_display": "1024×1024 · 8 steps · euler · CFG 1 · seed 42",
+      "price_tier": "standard",
+      "vram_pid": "<pid of the runtime process>",
+      "date": "2026-12-09"
+    }
+  ],
+  "scales": {
+    "_note": "Fixed 0-100 per axis; same values as LAB_IMAGE_SCALES in website lib/labResults.ts. Never score against other models.",
+    "speed": {
+      "unit": "s/image",
+      "type": "log",
+      "best": 1,
+      "worst": 60
+    },
+    "vram": {
+      "unit": "GB",
+      "type": "log",
+      "best": 8,
+      "worst": 48
+    },
+    "cost": {
+      "unit": "Grid USD/image",
+      "type": "log",
+      "best": 0.005,
+      "worst": 0.1
+    },
+    "adherence": {
+      "type": "pass_rate_percent"
+    },
+    "quality": {
+      "type": "mean_x10"
+    },
+    "consistency": {
+      "type": "tbd"
+    }
+  },
+  "judge": {
+    "concurrency": 2,
+    "image_px": 1024,
+    "jpeg_quality": 90,
+    "adherence_max_tokens": 1500,
+    "adherence_system": "You are an image evaluation judge. Look at the image carefully and answer the evaluation question. Be strict: if the image does not clearly satisfy the question, it fails. Explain in at most three sentences, then end with a final line that is exactly 'VERDICT: PASS' or 'VERDICT: FAIL'.",
+    "quality_max_tokens": 800,
+    "quality_prompt": "Rate the technical visual quality of this image on a scale from 1 to 10, ignoring what it depicts and whether it matches any request. Judge only: sharpness and clean detail; absence of artifacts, smears, warped or melted shapes; correct anatomy of any people, hands or animals; coherent lighting and perspective; legible, clean rendering. 10 = flawless professional image, 7 = good with minor flaws, 4 = clearly flawed, 1 = broken. Explain in one or two sentences, then end with a final line that is exactly 'SCORE: <integer 1-10>'.",
+    "default": "luna",
+    "judges": {
+      "luna": {
+        "model": "gpt-6-luna",
+        "served_by": "OpenAI API; key from the environment variable named in key_env",
+        "base_url": "https://api.openai.com",
+        "path": "/v1/chat/completions",
+        "headers": {},
+        "key_env": "OPENAI_API_KEY",
+        "temperature": 1,
+        "token_param": "max_completion_tokens",
+        "reasoning_effort": "low",
+        "max_tokens_factor": 4,
+        "concurrency": 4
+      },
+      "qwen35": {
+        "model": "qwen3.5-35b-a3b-uncensored-hauhaucs-aggressive",
+        "served_by": "Self-hosted Qwen3.5 35B-A3B vision model behind an OpenAI-compatible /v1/chat/completions",
+        "path": "/v1/chat/completions",
+        "temperature": 0,
+        "base_url": "http://127.0.0.1:8080",
+        "headers": {
+          "X-Project-Id": "touchstone"
+        },
+        "token_param": "max_tokens"
+      }
+    }
+  },
+  "report_rules": "Write every setting out (steps, sampler, CFG, exact weights file), never 'default'. One tab per environment (GPU · runtime). Human ratings cover visual quality only. Outside sources (e.g. imagebench.ai) are shown as reference layers with their own settings named."
+}
