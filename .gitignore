@@ -3,3 +3,7 @@ config.json
 *.log
 __pycache__/
 .env
+/touchstone
+/touchstone.exe
+dist/
+build/

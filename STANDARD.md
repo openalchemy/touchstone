@@ -12,7 +12,7 @@ Six axes, the same for every modality. There is no blended overall score.
 | Axis | Measured value | How |
 |---|---|---|
 | Speed | seconds per image | median GPU time (`compute_ms`) over the 192 images; queue time excluded. P95 reported too |
-| Peak VRAM | GB | highest GPU memory held by the image runtime's process while it generates the suite (`scripts/vram_sampler.sh`, once a second) |
+| Peak VRAM | GB | highest GPU memory held by the image runtime's process while it generates the suite (`touchstone vram`, once a second) |
 | Cost | USD per image | local: $0 on your own GPU; Grid: the price of one image at its tier. The score uses the Grid price |
 | Prompt adherence | pass rate | 192 images, one concrete PASS / FAIL question each (section 3) |
 | Visual quality | mean rating 1–10 | each judge rates every image for technical quality, ignoring the prompt (section 3); people rate it too (section 4) |

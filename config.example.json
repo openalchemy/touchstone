@@ -1,5 +1,5 @@
 {
-  "_doc": "Touchstone image standard v1 (STANDARD.md). Every image model is measured with exactly these settings; to test a model, add a run under runs[] and change nothing else. Changing a setting starts a new standard version: re-run every model, never mix versions. Copy this file to config.json and fill in your endpoints.",
+  "_doc": "Touchstone image standard v1 (STANDARD.md). Every image model is measured with exactly these settings; to test a model, add a run under runs[] and change nothing else. Changing a setting starts a new standard version: re-run every model, never mix versions. Create config.json with `touchstone init`, then fill in your endpoints.",
   "suite": {
     "name": "ImageBench V1.1",
     "display": "ImageBench V1.1 (192 prompts)",
@@ -25,6 +25,7 @@
       "standard": 0.015,
       "hq": 0.021
     },
+    "credit_usd": 0.001,
     "_note": "Grid price per image (USD). Local runs cost $0; the radar uses the Grid price."
   },
   "runs": [
