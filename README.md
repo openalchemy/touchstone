@@ -35,8 +35,10 @@ Outputs go to `runs/<run>/` (not committed).
   (FSL-1.1-ALv2). Use it for anything except a competing commercial product
   or service; each version also becomes Apache 2.0 two years after its release.
 - **Standard** (`STANDARD.md`, `config.example.json`: scales, settings, judge
-  prompts) and documentation: [CC BY 4.0](licenses/CC-BY-4.0.txt). Credit
-  "OpenAlchemy Touchstone" and link to this repository.
+  prompts) and documentation: [CC BY-NC 4.0](licenses/CC-BY-NC-4.0.txt).
+  Cite and use it freely for noncommercial purposes, crediting "OpenAlchemy
+  Touchstone" with a link to this repository; commercial use needs a license
+  from OpenAlchemy, Inc.
 - **Test suite** (`suites/imagebench-v1.1/`): CC BY 4.0 by imagebench.ai,
   see [its notice](suites/imagebench-v1.1/NOTICE.md).
 - **Trademarks:** "OpenAlchemy" and "Touchstone" names and logos are not
