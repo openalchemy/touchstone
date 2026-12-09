@@ -31,6 +31,15 @@ Outputs go to `runs/<run>/` (not committed).
 
 ## License
 
-Not decided yet. Until it is, no license is granted for this repository,
-except `suites/imagebench-v1.1/`, which keeps its own CC BY 4.0 license by
-imagebench.ai — see [its notice](suites/imagebench-v1.1/NOTICE.md).
+- **Code** (`scripts/`): [Functional Source License 1.1, ALv2 Future License](LICENSE)
+  (FSL-1.1-ALv2). Use it for anything except a competing commercial product
+  or service; each version also becomes Apache 2.0 two years after its release.
+- **Standard** (`STANDARD.md`, `config.example.json`: scales, settings, judge
+  prompts) and documentation: [CC BY 4.0](licenses/CC-BY-4.0.txt). Credit
+  "OpenAlchemy Touchstone" and link to this repository.
+- **Test suite** (`suites/imagebench-v1.1/`): CC BY 4.0 by imagebench.ai,
+  see [its notice](suites/imagebench-v1.1/NOTICE.md).
+- **Trademarks:** "OpenAlchemy" and "Touchstone" names and logos are not
+  licensed.
+
+Copyright 2026 OpenAlchemy, Inc.
