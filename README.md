@@ -106,7 +106,9 @@ the environment variable its config names (`key_env`).
 
 Sample pictures are not bundled with a website: upload `runs/<run>/web/*.webp`
 to `<publish.media_base>/image/<catalog_slug>/` (any object storage with a
-public URL); `samples.json` already points there.
+public URL); `samples.json` already points there. Several weights setups of
+one model (e.g. with and without a LoRA) each set `media_dir` in their run
+(`<catalog_slug>/<setup>`) so their pictures stay apart.
 
 ## What is in this repository
 

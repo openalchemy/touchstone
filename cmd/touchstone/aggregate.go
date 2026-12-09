@@ -251,7 +251,7 @@ func cmdAggregate(c *Config, run *Run, jname, outdir, vramLog string) error {
 	}
 
 	// Sample pictures for the website: 768 px WebP under <outdir>/web/ and their list, in suite order.
-	// Upload web/ to <publish.media_base>/image/<catalog_slug>/; the pictures are not shipped with the site.
+	// Upload web/ to <publish.media_base>/image/<media_dir or catalog_slug>/; the pictures are not shipped with the site.
 	web := filepath.Join(outdir, "web")
 	if err := os.MkdirAll(web, 0o755); err != nil {
 		return err
@@ -274,6 +274,10 @@ func cmdAggregate(c *Config, run *Run, jname, outdir, vramLog string) error {
 		}
 		return x.N < y.N
 	})
+	mediaDir := strings.Trim(run.MediaDir, "/")
+	if mediaDir == "" {
+		mediaDir = run.CatalogSlug
+	}
 	samples := []sample{}
 	for _, j := range list {
 		png := filepath.Join(outdir, "img", j.key()+".png")
@@ -295,7 +299,7 @@ func cmdAggregate(c *Config, run *Run, jname, outdir, vramLog string) error {
 		if j.Verdict == "PASS" {
 			v = "PASS"
 		}
-		samples = append(samples, sample{Src: strings.TrimRight(c.Publish.MediaBase, "/") + "/image/" + run.CatalogSlug + "/" + name, Category: title(j.Category),
+		samples = append(samples, sample{Src: strings.TrimRight(c.Publish.MediaBase, "/") + "/image/" + mediaDir + "/" + name, Category: title(j.Category),
 			Subcategory: title(j.Subcategory), Difficulty: j.Difficulty, Prompt: j.Prompt, Verdict: v})
 	}
 	if err := writeJSON(filepath.Join(outdir, "samples.json"), samples, " "); err != nil {

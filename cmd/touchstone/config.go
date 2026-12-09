@@ -63,6 +63,10 @@ type Run struct {
 	VRAMPid         string         `json:"vram_pid"`
 	Date            string         `json:"date"`
 	ExtraBody       map[string]any `json:"extra_body"`
+	// MediaDir: where the run's sample pictures go under <media_base>/image/
+	// (default catalog_slug). Give each weights setup of one model its own,
+	// e.g. minimax-h3-image/stardust, so their pictures do not overwrite each other.
+	MediaDir string `json:"media_dir"`
 }
 
 type Judge struct {
